@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | TrackLedger</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="topbar">
+    <div class="logo">
+        <h2>TrackLedger</h2>
+        <span class="role">Admin Panel</span>
+    </div>
+
+    <div class="admin-actions">
+        <span id="adminName">Admin</span>
+        <button id="logoutBtn">Logout</button>
+    </div>
+</header>
+
+<!-- ================= DASHBOARD SUMMARY ================= -->
+<section class="summary">
+    <div class="card">
+        <h3>Total Users</h3>
+        <p id="totalUsers">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Transactions</h3>
+        <p id="totalTransactions">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Expense</h3>
+        <p id="totalExpense">₹0</p>
+    </div>
+</section>
+
+<!-- ================= ADMIN NAV BUTTONS ================= -->
+<section class="admin-nav">
+    <button class="tab-btn active" id="showTransactionsBtn">
+        Transactions
+    </button>
+    <button class="tab-btn" id="showUsersBtn">
+        Users
+    </button>
+</section>
+
+<!-- ================= TRANSACTIONS SECTION ================= -->
+<section class="table-section" id="transactionsSection">
+    <table>
+        <thead>
+            <tr>
+                <th>Sr No</th>
+                <th>Txn ID</th>
+                <th>Username</th>
+                <th>Date</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="adminTxnBody">
+            <!-- Transactions from backend -->
+        </tbody>
+    </table>
+</section>
+
+<!-- ================= USERS SECTION ================= -->
+<section class="table-section hidden" id="usersSection">
+    <table>
+        <thead>
+            <tr>
+                <th>Sr No</th>
+                <th>User ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+            
+            </tr>
+        </thead>
+
+        <tbody id="usersBody">
+            <!-- Users from backend -->
+        </tbody>
+    </table>
+</section>
+
+<script src="/js/admin.js"></script>
+
+</body>
+</html>

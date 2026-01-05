@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Ledger</title>
+    <link rel="stylesheet" href="/css/ledger.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+    <h2>TrackLedger</h2>
+    <div class="user-info">
+        <span id="username">User</span>
+        <button id="logoutBtn">Logout</button>
+    </div>
+</header>
+
+<!-- SUMMARY -->
+<section class="summary">
+    <div class="card">
+        <h3>Monthly Expense</h3>
+        <p id="monthlyTotal">₹0</p>
+    </div>
+    <div class="card">
+        <h3>Yearly Expense</h3>
+        <p id="yearlyTotal">₹0</p>
+    </div>
+</section>
+
+<!-- ACTIONS -->
+<section class="actions">
+    <button id="addTxnBtn">+ Add Transaction</button>
+
+ <select id="sortField" class="sort-select">
+    <option value="">Sort Transactions</option>
+    <option value="amount_desc">Amount : High → Low</option>
+    <option value="amount_asc">Amount : Low → High</option>
+    <option value="date_desc">Date : Newest → Oldest</option>
+    <option value="date_asc">Date : Oldest → Newest</option>
+</select>
+
+    <input type="text" id="searchCategory" placeholder="Search Category">
+    <input type="number" id="searchAmount" placeholder="Search Amount">
+</section>
+
+<!-- TABLE -->
+<section class="table-section">
+    <table>
+        <thead>
+            <tr>
+                <th>Sr No</th>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Note</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="txnBody">
+            <!-- Transactions will be added dynamically -->
+        </tbody>
+    </table>
+</section>
+
+<!-- ADD TRANSACTION MODAL -->
+<div id="txnModal" class="modal">
+    <div class="modal-content">
+        <h3>Add Transaction</h3>
+
+        <input type="text" id="title" placeholder="Title">
+        <input type="text" id="category" placeholder="Category">
+        <input type="text" id="note" placeholder="Note">
+        <input type="number" id="amount" placeholder="Amount">
+        <input type="date" id="date">
+
+        <div id="modalMsg" class="message"></div>
+
+        <div class="modal-actions">
+            <button id="saveTxnBtn">Save</button>
+            <button id="closeModalBtn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+
+<script src="/js/ledger.js"></script>
+</body>
+</html>
